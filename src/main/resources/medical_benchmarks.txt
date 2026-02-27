@@ -1,0 +1,50 @@
+MEDICAL BENCHMARKS - STANDARD REFERENCE RANGES
+================================================
+
+GLUCOSE (Blood Sugar)
+- Normal Range: 70-99 mg/dL (fasting)
+- Prediabetes: 100-125 mg/dL (fasting)
+- Diabetes: 126 mg/dL or higher (fasting)
+- Notes: Glucose levels fluctuate throughout the day. Fasting levels provide most accurate baseline.
+
+CHOLESTEROL (Lipid Panel)
+- Total Cholesterol:
+  * Normal: Less than 200 mg/dL
+  * Borderline High: 200-239 mg/dL
+  * High: 240 mg/dL or higher
+- LDL (Bad) Cholesterol:
+  * Optimal: Less than 100 mg/dL
+  * Near Optimal: 100-129 mg/dL
+  * Borderline High: 130-159 mg/dL
+  * High: 160-189 mg/dL
+  * Very High: 190 mg/dL or higher
+- HDL (Good) Cholesterol:
+  * Poor: Less than 40 mg/dL (men), Less than 50 mg/dL (women)
+  * Better: 50-59 mg/dL
+  * Best: 60 mg/dL or higher
+- Triglycerides:
+  * Normal: Less than 150 mg/dL
+  * Borderline High: 150-199 mg/dL
+  * High: 200-499 mg/dL
+  * Very High: 500 mg/dL or higher
+
+HEMOGLOBIN (Complete Blood Count)
+- Adult Men: 13.5-17.5 g/dL
+- Adult Women: 12.0-15.5 g/dL
+- Children: Varies by age (11.0-16.0 g/dL typical)
+- Pregnancy: 11.0-14.0 g/dL (lower due to increased blood volume)
+- Notes: Low hemoglobin may indicate anemia. High levels may indicate dehydration or other conditions.
+
+VITAMIN D (25-Hydroxyvitamin D)
+- Sufficient: 30-100 ng/mL or 75-250 nmol/L
+- Insufficient: 20-29 ng/mL or 50-74 nmol/L
+- Deficient: Less than 20 ng/mL or less than 50 nmol/L
+- Toxic: More than 100 ng/mL or more than 250 nmol/L
+- Notes: Vitamin D levels vary by season, geographic location, and sun exposure. Supplementation may be needed in winter months.
+
+GENERAL NOTES:
+- Reference ranges may vary slightly between laboratories
+- Age, gender, and health conditions can affect normal ranges
+- Always consult healthcare provider for interpretation
+- Single abnormal result doesn't necessarily indicate disease
+- Trends over time are more important than single measurements

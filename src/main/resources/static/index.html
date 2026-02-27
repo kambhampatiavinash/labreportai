@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 Lab Report Analyzer - AI Medical Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .input-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .tab-button:hover {
+            color: #3b82f6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 40px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .file-upload.has-file .file-upload-label {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+        }
+
+        .upload-text {
+            text-align: center;
+        }
+
+        .upload-title {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .upload-subtitle {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .file-name {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: #10b981;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .analyze-button {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .analyze-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .analyze-button:active {
+            transform: translateY(0);
+        }
+
+        .analyze-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            font-size: 1.5rem;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #3b82f6;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .summary-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .summary-text {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .status-normal {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-alert {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .biomarkers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .biomarkers-table th {
+            background: #f8fafc;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .biomarkers-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .biomarkers-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .flag-normal {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .flag-high {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .flag-low {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .example-section {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: #0c4a6e;
+            margin-bottom: 8px;
+        }
+
+        .example-text {
+            color: #0c4a6e;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 12px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .input-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Lab Report Analyzer</h1>
+            <p>AI-powered medical analysis with Google Gemini</p>
+        </div>
+
+        <div class="main-content">
+            <div class="input-tabs">
+                <button class="tab-button active" onclick="switchTab('text')">
+                    📝 Text Input
+                </button>
+                <button class="tab-button" onclick="switchTab('file')">
+                    📄 File Upload
+                </button>
+            </div>
+
+            <!-- Text Input Tab -->
+            <div id="text-tab" class="tab-content active">
+                <div class="example-section">
+                    <div class="example-title">💡 Example Format:</div>
+                    <div class="example-text">
+                        Glucose: 95 mg/dL, Cholesterol: 210 mg/dL, Hemoglobin: 14.2 g/dL, Vitamin D: 35 ng/mL
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Enter Your Lab Results:</label>
+                    <textarea 
+                        id="labText" 
+                        class="textarea" 
+                        placeholder="Paste your lab results here. Example: Glucose: 95 mg/dL, Cholesterol: 210 mg/dL, Hemoglobin: 14.2 g/dL, Vitamin D: 35 ng/mL"
+                    ></textarea>
+                </div>
+
+                <button class="analyze-button" onclick="analyzeTextReport()">
+                    🔬 Analyze Text Report
+                </button>
+            </div>
+
+            <!-- File Upload Tab -->
+            <div id="file-tab" class="tab-content">
+                <div class="input-group">
+                    <label class="input-label">Upload Lab Report (PDF):</label>
+                    <div class="file-upload" id="fileUploadContainer">
+                        <input type="file" id="fileInput" accept=".pdf" onchange="handleFileSelect(event)">
+                        <label for="fileInput" class="file-upload-label">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">
+                                <div class="upload-title">Choose PDF file or drag and drop</div>
+                                <div class="upload-subtitle">Supports PDF files up to 10MB</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="analyze-button" onclick="analyzeFileReport()">
+                    � Analyze PDF Report
+                </button>
+            </div>
+
+            <div id="result" class="result-container"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+
+        function switchTab(tab) {
+            // Remove active class from all tabs and buttons
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab
+            if (tab === 'text') {
+                document.querySelector('.tab-button:nth-child(1)').classList.add('active');
+                document.getElementById('text-tab').classList.add('active');
+            } else {
+                document.querySelector('.tab-button:nth-child(2)').classList.add('active');
+                document.getElementById('file-tab').classList.add('active');
+            }
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const container = document.getElementById('fileUploadContainer');
+            const label = container.querySelector('.file-upload-label');
+            
+            // Clear previous file if any
+            selectedFile = null;
+            container.classList.remove('has-file');
+            
+            if (file) {
+                // Validate file type
+                if (!file.type.includes('pdf')) {
+                    showMessage('Please select a PDF file', 'error');
+                    event.target.value = ''; // Clear the input
+                    return;
+                }
+                
+                // Validate file size (10MB limit)
+                if (file.size > 10 * 1024 * 1024) {
+                    showMessage('File size must be less than 10MB', 'error');
+                    event.target.value = ''; // Clear the input
+                    return;
+                }
+                
+                selectedFile = file;
+                container.classList.add('has-file');
+                
+                // Update label to show selected file
+                label.innerHTML = `
+                    <div class="upload-icon">✅</div>
+                    <div class="upload-text">
+                        <div class="upload-title">File selected</div>
+                        <div class="upload-subtitle">${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</div>
+                    </div>
+                `;
+            }
+        }
+
+        async function analyzeTextReport() {
+            const labText = document.getElementById('labText').value;
+            
+            if (!labText.trim()) {
+                showMessage('Please enter your lab results', 'error');
+                return;
+            }
+            
+            await analyzeReport('text', labText, '/api/analyze/text');
+        }
+
+        async function analyzeFileReport() {
+            if (!selectedFile) {
+                showMessage('Please select a PDF file', 'error');
+                return;
+            }
+            
+            await analyzeReport('file', selectedFile, '/api/analyze/pdf');
+        }
+
+        async function analyzeReport(type, input, endpoint) {
+            const resultDiv = document.getElementById('result');
+            const button = type === 'text' ? 
+                document.querySelector('#text-tab .analyze-button') : 
+                document.querySelector('#file-tab .analyze-button');
+            
+            // Show loading state
+            button.disabled = true;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading-spinner"></span> Analyzing...';
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <div>🤖 AI is analyzing your ${type === 'text' ? 'text' : 'PDF'} lab report...</div>
+                    <div style="margin-top: 8px; color: #6b7280;">This may take a few seconds</div>
+                </div>
+            `;
+            
+            try {
+                let response;
+                
+                if (type === 'text') {
+                    response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain',
+                        },
+                        body: input
+                    });
+                } else {
+                    const formData = new FormData();
+                    formData.append('file', input);
+                    
+                    response = await fetch(endpoint, {
+                        method: 'POST',
+                        body: formData
+                    });
+                }
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}${errorText ? ' - ' + errorText : ''}`);
+                }
+                
+                const data = await response.json();
+                displayResult(data);
+                
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showMessage(`❌ Error: ${error.message}`, 'error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = originalText;
+            }
+        }
+        
+        function displayResult(data) {
+            const resultDiv = document.getElementById('result');
+            
+            let html = `
+                <div class="success">
+                    <div class="result-header">
+                        <div class="result-icon">📋</div>
+                        <div class="result-title">Analysis Results</div>
+                    </div>
+                    
+                    <div class="summary-box">
+                        <div class="summary-label">📝 Summary</div>
+                        <div class="summary-text">${data.summary}</div>
+                        <span class="status-badge ${data.status === 'Alert' ? 'status-alert' : 'status-normal'}">
+                            ${data.status === 'Alert' ? '⚠️ Attention Needed' : '✅ Normal'}
+                        </span>
+                    </div>
+                    
+                    <h3 style="margin-bottom: 15px; color: #1f2937;">🧪 Biomarker Details</h3>
+                    <table class="biomarkers-table">
+                        <thead>
+                            <tr>
+                                <th>Biomarker</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Insight</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            data.biomarkers.forEach(biomarker => {
+                const flagClass = biomarker.flag.toLowerCase() === 'normal' ? 'flag-normal' : 
+                                 biomarker.flag.toLowerCase() === 'high' ? 'flag-high' : 'flag-low';
+                
+                html += `
+                    <tr>
+                        <td><strong>${biomarker.name}</strong></td>
+                        <td>${biomarker.value} ${biomarker.unit}</td>
+                        <td><span class="${flagClass}">${biomarker.flag}</span></td>
+                        <td>${biomarker.insight}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            resultDiv.innerHTML = html;
+        }
+        
+        function showMessage(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<div class="${type}">${message}</div>`;
+        }
+
+        // Drag and drop functionality
+        const fileUploadContainer = document.getElementById('fileUploadContainer');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileUploadContainer.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileUploadContainer.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileUploadContainer.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight(e) {
+            fileUploadContainer.querySelector('.file-upload-label').style.borderColor = '#3b82f6';
+            fileUploadContainer.querySelector('.file-upload-label').style.background = '#eff6ff';
+        }
+        
+        function unhighlight(e) {
+            if (!selectedFile) {
+                fileUploadContainer.querySelector('.file-upload-label').style.borderColor = '#cbd5e1';
+                fileUploadContainer.querySelector('.file-upload-label').style.background = '#f8fafc';
+            }
+        }
+        
+        fileUploadContainer.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                document.getElementById('fileInput').files = files;
+                handleFileSelect({ target: { files: files } });
+            }
+        }
+    </script>
+</body>
+</html>
